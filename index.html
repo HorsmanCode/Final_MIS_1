@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does your environment reflect your goals?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section id="start" class="screen">
+      <div id="warmup" class="fade first">
+        <h1>Does your environment reflect your goals?</h1>
+        <p class="lead">Where would you study better?</p>
+        <div class="buttons">
+          <button class="choice" data-place="bed">In bed</button>
+          <button class="choice" data-place="library">At the library</button>
+        </div>
+      </div>
+      <form id="goal-form" class="fade" hidden>
+        <p class="lead" id="warmup-reply"></p>
+        <label for="goal">What's one goal you're working toward? <span>(optional)</span></label>
+        <input id="goal" maxlength="80" autocomplete="off" placeholder="Pass my statistics class">
+        <p class="note">15 yes or no questions. Your answers stay on this page.</p>
+        <button class="primary">Start</button>
+      </form>
+    </section>
+
+    <section id="question" class="screen" tabindex="-1" aria-live="polite" hidden></section>
+
+    <div id="results" class="fade" tabindex="-1" hidden>
+      <section id="panel"></section>
+      <section id="tree-wrap">
+        <p id="legend"><span class="yes">✓ Yes</span> <span class="no">✕ No</span></p>
+        <div id="tree"></div>
+      </section>
+    </div>
+  </main>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
