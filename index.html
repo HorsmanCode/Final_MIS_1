@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Does your environment reflect your goals?</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="game.css">
 </head>
 <body>
   <main>
@@ -27,8 +28,7 @@
           <button class="choice" id="quiz">Quiz</button>
           <button class="choice" id="game">Game</button>
         </div>
-        <p class="note" id="game-note" role="status"></p>
-        <button class="link" id="replay">Replay opening</button>
+       <button class="link" id="replay">Replay opening</button>
       </div>
     </section>
 
@@ -52,9 +52,14 @@
       </section>
     </div>
   </main>
+  <div id="game-root" hidden></div>
   <script src="questions.js"></script>
   <script src="intro.js"></script>
   <script src="hyperspace.js"></script>
+  <script src="game.js"></script>
+  <script src="game-castle.js"></script>
+  <script src="game-focus.js"></script>
+  <script src="game-trees.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

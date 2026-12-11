@@ -66,8 +66,7 @@ button:hover { background: #1b231e; }
 #home .buttons { flex-direction: column; max-width: 380px; margin: 28px auto 0; gap: 16px; }
 #home .choice { flex: none; min-height: 88px; font-size: 1.4rem; background: rgba(0, 0, 0, .8); border-color: #96cdff; }
 #home .choice:hover { background: #14283a; }
-#home h1, #home .link, #game-note { color: var(--ink); text-shadow: 0 0 8px #000, 0 0 8px #000; }
-#game-note { min-height: 1.5em; margin: 16px 0 0; }
+#home h1, #home .link { color: var(--ink); text-shadow: 0 0 8px #000, 0 0 8px #000; }
 
 /* The grand opening */
 .intro { position: fixed; inset: 0; background: #000; overflow: hidden; user-select: none; -webkit-user-select: none; }

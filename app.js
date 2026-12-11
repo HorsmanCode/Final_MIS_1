@@ -46,7 +46,6 @@ function leave(el, reaction, after) {
 // ---------- Home page ----------
 function showHome() {
   for (const id of ["start", "question", "results"]) $(id).hidden = true;
-  $("game-note").textContent = "";
   $("home").hidden = false;
   startHyperspace();
   window.scrollTo(0, 0);
@@ -76,10 +75,11 @@ $("quiz").onclick = () =>
     $("start").hidden = false;
   });
 
-// The game has no content yet. Replace this when it does.
-$("game").onclick = () => {
-  $("game-note").textContent = "The game is coming soon.";
-};
+$("game").onclick = () =>
+  leave($("home"), "", () => {
+    $("home").hidden = true;
+    G.open(goal);
+  });
 
 // ---------- Quiz start ----------
 $("to-home").onclick = () => leave($("goal-form"), "", showHome);
