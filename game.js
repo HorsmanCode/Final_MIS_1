@@ -3,7 +3,7 @@
 //
 // Everything is drawn on one canvas in a space 720 units tall and G.w units wide,
 // so it fits any screen. Buttons and messages are normal HTML on top (G.ui).
-const STEPS_PER_CLIMB = 10; // stairs climbed after each mini game
+const STEPS_PER_CLIMB = 10; // stairs climbed before the first mini game, and after each one
 const INK = "#17123a";      // the dark cartoon outline
 const MINIGAMES = [];       // each mini game adds { name, about, scene } here
 
@@ -356,7 +356,8 @@ function startScreen() {
     onClick: (card) => {
       G.goal = document.getElementById("g-goal").value.trim();
       card.remove();
-      stairs.arrive();
+      stairs.top = STEPS_PER_CLIMB; // climb to the first mini game
+      stairs.showButton();
     }
   });
   const input = el.querySelector("input");
@@ -423,7 +424,7 @@ const stairs = {
   },
   // Reached the next landing: start the next mini game, or win.
   arrive() {
-    const n = this.step / STEPS_PER_CLIMB;
+    const n = this.step / STEPS_PER_CLIMB - 1;
     if (n >= MINIGAMES.length) return this.win();
     const g = MINIGAMES[n];
     G.card({
@@ -472,7 +473,7 @@ const stairs = {
   },
 
   draw() {
-    const c = G.ctx, last = MINIGAMES.length * STEPS_PER_CLIMB;
+    const c = G.ctx, last = (MINIGAMES.length + 1) * STEPS_PER_CLIMB;
     const at = this.step + ease(this.hop), high = at / last;
     // From a stormy purple dusk, through blue sky and a pink sunrise, to golden heaven.
     const tone = (...set) => { const k = clamp(high) * (set.length - 1), n = Math.min(set.length - 2, Math.floor(k)); return mix(set[n], set[n + 1], k - n); };
