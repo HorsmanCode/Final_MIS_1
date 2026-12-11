@@ -8,24 +8,28 @@
 </head>
 <body>
   <main>
-    <section id="start" class="screen">
-      <div id="warmup" class="fade first">
+    <div id="intro" class="intro" hidden>
+      <div id="cats"></div>
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <p class="title">
+        <span class="line"><span class="word"><b>Does</b></span> <span class="word"><b style="--wait:.3s">your</b></span></span>
+        <span class="line"><b id="environment">environment</b></span>
+        <span class="line"><span class="word"><b style="--wait:.7s">reflect</b></span> <span class="word"><b style="--wait:1s">your</b></span> <span class="word"><b style="--wait:1.4s">goals?</b></span></span>
+      </p>
+      <button class="link" id="skip">Skip</button>
+    </div>
+
+    <section id="start" class="screen" hidden>
+      <form id="goal-form" class="fade">
         <h1>Does your environment reflect your goals?</h1>
-        <p class="lead">Where would you study better?</p>
-        <div class="buttons">
-          <button class="choice" data-place="bed">In bed</button>
-          <button class="choice" data-place="library">At the library</button>
-        </div>
-      </div>
-      <form id="goal-form" class="fade" hidden>
-        <p class="lead" id="warmup-reply"></p>
+        <p class="lead">Your environment affects your productivity. Let's see what yours is doing.</p>
         <label for="goal">What's one goal you're working toward? <span>(optional)</span></label>
         <input id="goal" maxlength="80" autocomplete="off" placeholder="Pass my statistics class">
         <p class="note">15 yes or no questions. Your answers stay on this page.</p>
         <button class="primary">Start</button>
+        <button class="link" id="replay" type="button">Replay opening</button>
       </form>
     </section>
-
     <section id="question" class="screen" tabindex="-1" aria-live="polite" hidden></section>
 
     <div id="results" class="fade" tabindex="-1" hidden>
@@ -37,6 +41,7 @@
     </div>
   </main>
   <script src="questions.js"></script>
+  <script src="intro.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

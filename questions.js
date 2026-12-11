@@ -1,4 +1,5 @@
 // Every question, tip and source on the site lives here. Edit this file to change the quiz.
+//   meaning  - what the category covers, shown in the opening
 //   short    - label on the tree
 //   tip      - advice shown when someone answers No
 //   evidence - what the study found, in plain words
@@ -6,13 +7,14 @@
 const CATEGORIES = [
   {
     name: "Physical",
+    meaning: "The spaces you live and work in.",
     questions: [
       {
         short: "Dedicated spot",
-        text: "Do you have a place, other than your bed, that you use for working on your goals?",
-        tip: "Pick one spot, such as a library table or a certain desk, and only work on your goal there. Before you start, remove one thing that tempts you.",
+        text: "Do you have a set place you use for working on your goals?",
+        tip: "Pick one spot, such as a certain desk, and only work on your goal there. Before you start, remove one thing that tempts you.",
         evidence: "Students randomly assigned to change their surroundings to remove temptation were more likely to meet their academic goals that week than students who relied on willpower or used no strategy (high school study).",
-        limits: "It tested changing your surroundings in general, not beds against libraries.",
+        limits: "It tested changing your surroundings in general, not having one set place.",
         source: "Duckworth et al. (2016), Journal of Educational Psychology",
         url: "https://doi.org/10.1037/edu0000062"
       },
@@ -38,6 +40,7 @@ const CATEGORIES = [
   },
   {
     name: "Social",
+    meaning: "The people you spend time with.",
     questions: [
       {
         short: "Role models",
@@ -70,6 +73,7 @@ const CATEGORIES = [
   },
   {
     name: "Routine",
+    meaning: "The habits that shape your day.",
     questions: [
       {
         short: "Steady sleep",
@@ -102,6 +106,7 @@ const CATEGORIES = [
   },
   {
     name: "Mental",
+    meaning: "What you give your focus to.",
     questions: [
       {
         short: "Quiet phone",
@@ -134,6 +139,7 @@ const CATEGORIES = [
   },
   {
     name: "Resources",
+    meaning: "The tools you have access to.",
     questions: [
       {
         short: "Where to get help",

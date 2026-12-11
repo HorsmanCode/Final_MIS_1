@@ -7,7 +7,7 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 "Segoe UI", system-ui, sans-serif; }
 main { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 h1, h2 { line-height: 1.15; margin: 0 0 16px; text-wrap: balance; }
-h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); letter-spacing: -0.025em; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.1rem, 6vw, 3.6rem); letter-spacing: -0.025em; }
 h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -0.01em; }
 h3 { margin: 28px 0 8px; font-size: 1.1rem; }
 p { margin: 0 0 12px; }
@@ -36,7 +36,6 @@ button:hover { background: #1b231e; }
 
 /* Motion. The timings in app.js (ANSWER_MS, OUT_MS) match bounce/shiver and out. */
 .fade { animation: fade 2s ease both; }
-.fade.first { animation-delay: 1s; }
 .bounce { animation: bounce .8s ease both; }
 .shiver { animation: shiver .8s linear both; }
 .out { animation: out .4s ease both; }
@@ -58,6 +57,40 @@ button:hover { background: #1b231e; }
 /* For people whose device is set to reduce motion */
 @media (prefers-reduced-motion: reduce) {
   .bounce, .shiver { animation: none; }
+}
+
+/* The grand opening */
+.intro { position: fixed; inset: 0; background: #000; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle, #fff6e0, #e9c47c 30%, transparent 75%); }
+.intro #skip { position: absolute; right: 20px; bottom: 16px; }
+/* Step 1: all five categories and what they mean */
+#cats { position: absolute; inset: 0; padding: 24px 24px 64px; display: grid; align-content: center; justify-items: center; gap: clamp(12px, 3vh, 36px); text-align: center; animation: fade 1.4s .6s ease both; }
+#cats .name { font: 700 clamp(1.7rem, 6vw, 3rem)/1.2 Georgia, serif; }
+#cats p { margin: 2px 0 0; font-size: 1.2rem; text-wrap: balance; }
+/* Step 2: they break into particles */
+.intro.merging #cats { animation: none; opacity: 0; transition: opacity .5s; }
+/* Step 3: the particles become "environment" */
+.intro .title { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; font: 700 clamp(1.8rem, min(8.4vw, 18vh), 7rem)/1.15 Georgia, serif; pointer-events: none; }
+.intro .line { display: block; }
+.intro .word { display: inline-block; overflow: hidden; padding: 0 .04em .12em; perspective: 600px; vertical-align: top; }
+.intro .title b { display: inline-block; opacity: 0; transform-origin: 50% 100%; }
+.intro.formed #environment { opacity: 1; transition: opacity .7s; }
+.intro.formed::after { animation: arrive 1.6s ease-out; }
+/* Step 4: the rest of the title rolls in */
+.intro.arrived .word b { opacity: 1; animation: roll 1.3s var(--wait, 0s) cubic-bezier(.16, 1, .3, 1) both; }
+.intro.leaving { animation: out 1s ease both; }
+@keyframes arrive { from { opacity: 0; } 20% { opacity: .55; } to { opacity: 0; } }
+@keyframes roll { from { transform: translateY(105%) rotateX(-100deg); } to { transform: none; } }
+/* On wide or short screens, put the categories side by side */
+@media (min-width: 900px), (max-height: 520px) {
+  #cats { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+  #cats .name { font-size: clamp(1.1rem, 2.7vw, 3rem); }
+}
+@media (max-height: 520px) { #cats p { font-size: .95rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro.formed::after { animation: none; }
+  .intro.arrived .word b { animation-name: fade; }
 }
 
 #results { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; padding: 48px 0 64px; }

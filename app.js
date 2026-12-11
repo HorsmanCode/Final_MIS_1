@@ -44,20 +44,26 @@ function leave(el, reaction, after) {
 }
 
 // ---------- Start screen ----------
-document.querySelectorAll("[data-place]").forEach((b) =>
-  b.addEventListener("click", () =>
-    leave($("warmup"), "", () => {
-      $("warmup-reply").textContent =
-        b.dataset.place === "library"
-          ? "Most of what changed there was the place, not you. Your environment affects your productivity. Let's see what yours is doing."
-          : "Then your space may already work for you. Your environment affects your productivity. Let's see what the rest of it is doing.";
-      $("warmup").hidden = true;
-      $("goal-form").hidden = false;
-      $("goal").focus();
-    })
-  )
-);
+function showStart() {
+  $("start").hidden = false;
+}
 
+// Play the opening on someone's first visit only. If the browser blocks storage, play it every time.
+let seen = false;
+try { seen = localStorage.getItem("seenIntro") === "yes"; } catch {}
+if (seen) {
+  showStart();
+} else {
+  playIntro(() => {
+    try { localStorage.setItem("seenIntro", "yes"); } catch {}
+    showStart();
+  });
+}
+
+$("replay").onclick = () => {
+  $("start").hidden = true;
+  playIntro(showStart);
+};
 $("goal-form").addEventListener("submit", (e) => {
   e.preventDefault();
   goal = $("goal").value.trim();
