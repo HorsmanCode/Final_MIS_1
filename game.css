@@ -112,3 +112,8 @@
 @media (prefers-reduced-motion: reduce) {
   .g-card, .g-id, .g-toast, .g-win h2 span, .g-phone.buzzing { animation: none; }
 }
+
+/* Tree game: the two watering choices */
+.g-water .g-row { padding: 0 12px; }
+.g-water .g-btn { padding: 8px 18px; min-width: min(220px, 42vw); min-height: 64px; font-size: clamp(1.25rem, 5vw, 1.8rem); }
+#game-root .g-skip { display: block; margin: 18px auto 0; padding: 8px 14px; border: 0; background: none; color: #fff; text-decoration: underline; }
