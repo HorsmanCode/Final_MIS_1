@@ -43,32 +43,53 @@ function leave(el, reaction, after) {
   }, reaction && !reduceMotion.matches ? ANSWER_MS : 0);
 }
 
-// ---------- Start screen ----------
-function showStart() {
-  $("start").hidden = false;
+// ---------- Home page ----------
+function showHome() {
+  for (const id of ["start", "question", "results"]) $(id).hidden = true;
+  $("game-note").textContent = "";
+  $("home").hidden = false;
+  startHyperspace();
+  window.scrollTo(0, 0);
 }
 
 // Play the opening on someone's first visit only. If the browser blocks storage, play it every time.
 let seen = false;
 try { seen = localStorage.getItem("seenIntro") === "yes"; } catch {}
 if (seen) {
-  showStart();
+  showHome();
 } else {
   playIntro(() => {
     try { localStorage.setItem("seenIntro", "yes"); } catch {}
-    showStart();
+    showHome();
   });
 }
 
 $("replay").onclick = () => {
-  $("start").hidden = true;
-  playIntro(showStart);
+  $("home").hidden = true;
+  playIntro(showHome);
 };
+
+$("quiz").onclick = () =>
+  leave($("home"), "", () => {
+    $("home").hidden = true;
+    $("goal-form").classList.add("fade");
+    $("start").hidden = false;
+  });
+
+// The game has no content yet. Replace this when it does.
+$("game").onclick = () => {
+  $("game-note").textContent = "The game is coming soon.";
+};
+
+// ---------- Quiz start ----------
+$("to-home").onclick = () => leave($("goal-form"), "", showHome);
+
 $("goal-form").addEventListener("submit", (e) => {
   e.preventDefault();
   goal = $("goal").value.trim();
   leave($("goal-form"), "", () => {
     $("start").hidden = true;
+    answers = questions.map(() => null);
     showQuestion(0);
   });
 });
@@ -141,6 +162,7 @@ function showResults() {
       <button class="primary" id="copy">Copy my results</button>
       <button id="print">Print</button>
       <button id="again">Start over</button>
+      <button id="finish">Home</button>
     </div>`;
   drawTree();
   $("question").hidden = true;
@@ -164,6 +186,7 @@ function showResults() {
     }
   };
   $("print").onclick = () => window.print();
+  $("finish").onclick = () => leave($("results"), "", showHome);
   $("again").onclick = () =>
     leave($("results"), "", () => {
       answers = questions.map(() => null);

@@ -19,15 +19,27 @@
       <button class="link" id="skip">Skip</button>
     </div>
 
+    <section id="home" class="screen" hidden>
+      <canvas id="hyperspace" aria-hidden="true"></canvas>
+      <div id="home-card" class="fade">
+        <h1>Does your environment reflect your goals?</h1>
+        <div class="buttons">
+          <button class="choice" id="quiz">Quiz</button>
+          <button class="choice" id="game">Game</button>
+        </div>
+        <p class="note" id="game-note" role="status"></p>
+        <button class="link" id="replay">Replay opening</button>
+      </div>
+    </section>
+
     <section id="start" class="screen" hidden>
       <form id="goal-form" class="fade">
-        <h1>Does your environment reflect your goals?</h1>
         <p class="lead">Your environment affects your productivity. Let's see what yours is doing.</p>
         <label for="goal">What's one goal you're working toward? <span>(optional)</span></label>
         <input id="goal" maxlength="80" autocomplete="off" placeholder="Pass my statistics class">
         <p class="note">15 yes or no questions. Your answers stay on this page.</p>
         <button class="primary">Start</button>
-        <button class="link" id="replay" type="button">Replay opening</button>
+        <button class="link" id="to-home" type="button">Home</button>
       </form>
     </section>
     <section id="question" class="screen" tabindex="-1" aria-live="polite" hidden></section>
@@ -42,6 +54,7 @@
   </main>
   <script src="questions.js"></script>
   <script src="intro.js"></script>
+  <script src="hyperspace.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

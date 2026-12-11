@@ -59,6 +59,16 @@ button:hover { background: #1b231e; }
   .bounce, .shiver { animation: none; }
 }
 
+/* Home page */
+#hyperspace { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .3; animation: fade-in 2s ease; }
+@keyframes fade-in { from { opacity: 0; } }
+#home-card { position: relative; text-align: center; }
+#home .buttons { flex-direction: column; max-width: 380px; margin: 28px auto 0; gap: 16px; }
+#home .choice { flex: none; min-height: 88px; font-size: 1.4rem; background: rgba(0, 0, 0, .8); border-color: #96cdff; }
+#home .choice:hover { background: #14283a; }
+#home h1, #home .link, #game-note { color: var(--ink); text-shadow: 0 0 8px #000, 0 0 8px #000; }
+#game-note { min-height: 1.5em; margin: 16px 0 0; }
+
 /* The grand opening */
 .intro { position: fixed; inset: 0; background: #000; overflow: hidden; user-select: none; -webkit-user-select: none; }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
