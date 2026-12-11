@@ -39,18 +39,57 @@ const G = {
     G.root = document.getElementById("game-root");
     G.root.innerHTML = `
       <div id="g-stage"><canvas id="g-canvas" aria-hidden="true"></canvas><div id="g-ui"></div></div>
-      <div id="g-top"><button id="g-home">Home</button><button id="g-sound" aria-pressed="true">Sound: on</button></div>`;
+      <div id="g-top">
+        <button id="g-menu" aria-expanded="false" aria-controls="g-menu-list"><span aria-hidden="true">&#9776;</span> Menu</button>
+        <div id="g-menu-list" hidden>
+          <button id="g-home">Home</button>
+          <button id="g-sound" aria-pressed="true">Sound: on</button>
+          <button id="g-skip">Skip</button>
+        </div>
+      </div>`;
     G.stage = document.getElementById("g-stage");
     G.ui = document.getElementById("g-ui");
     G.canvas = document.getElementById("g-canvas");
     G.ctx = G.canvas.getContext("2d");
-    document.getElementById("g-home").onclick = G.close;
-    const btn = document.getElementById("g-sound");
-    btn.onclick = () => {
-      Sound.on = !Sound.on;
-      btn.textContent = `Sound: ${Sound.on ? "on" : "off"}`;
-      btn.setAttribute("aria-pressed", Sound.on);
+    G.buildMenu();
+  },
+
+  // ---------- The drop-down menu (Home, Sound, Skip) ----------
+  // The game pauses while the menu is open.
+  buildMenu() {
+    const toggle = document.getElementById("g-menu"), list = document.getElementById("g-menu-list");
+    const skip = document.getElementById("g-skip"), sound = document.getElementById("g-sound");
+    G.menuOpen = (open) => {
+      list.hidden = !open;
+      toggle.setAttribute("aria-expanded", open);
+      G.paused = open;
+      if (!open) return;
+      const what = skipWhat();
+      skip.textContent = what ? what.label : "Skip";
+      skip.disabled = !what;
+      list.querySelector("button:not(:disabled)").focus({ preventScroll: true });
     };
+    toggle.onclick = () => G.menuOpen(list.hidden);
+    document.getElementById("g-home").onclick = () => { G.menuOpen(false); G.close(); };
+    sound.onclick = () => {
+      Sound.on = !Sound.on;
+      sound.textContent = `Sound: ${Sound.on ? "on" : "off"}`;
+      sound.setAttribute("aria-pressed", Sound.on);
+    };
+    skip.onclick = () => {
+      const what = skipWhat();
+      G.menuOpen(false);
+      if (what) what.run();
+    };
+    // Close with Escape or a click anywhere else.
+    G.root.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || list.hidden) return;
+      G.menuOpen(false);
+      toggle.focus({ preventScroll: true });
+    });
+    G.root.addEventListener("pointerdown", (e) => {
+      if (!list.hidden && !e.target.closest("#g-top")) G.menuOpen(false);
+    });
   },
 
   // ---------- Scenes ----------
@@ -68,7 +107,7 @@ const G = {
 
   loop(now) {
     if (!G.running) return;
-    const dt = Math.min(0.05, (now - (G.last ?? now)) / 1000);
+    const dt = G.paused ? 0 : Math.min(0.05, (now - (G.last ?? now)) / 1000);
     G.last = now;
     G.t += dt;
     G.dt = dt;
@@ -365,6 +404,18 @@ function startScreen() {
   input.onkeydown = (e) => { if (e.key === "Enter") el.querySelector(".g-btn").click(); };
 }
 
+// What the menu's Skip button does right now, or null when there's nothing to skip.
+function skipWhat() {
+  if (G.scene === stairs) {
+    if (stairs.won || stairs.top === 0) return null;
+    if (stairs.step < stairs.top) return { label: "Skip the climb", run: () => stairs.skipClimb() };
+    if (stairs.step / STEPS_PER_CLIMB - 1 < MINIGAMES.length) return { label: "Skip this game", run: () => stairs.finishGame() };
+    return null;
+  }
+  if (MINIGAMES.some((g) => g.scene === G.scene)) return { label: "Skip this game", run: () => stairs.finishGame() };
+  return null;
+}
+
 // ---------- The staircase ----------
 const STAIR_X = 78, STAIR_Y = 48;
 const stairs = {
@@ -417,6 +468,15 @@ const stairs = {
     Sound.tone(330 + this.step * 18, .14, "triangle", .16, 480 + this.step * 22);
   },
 
+  // From the menu: jump straight to the next landing.
+  skipClimb() {
+    this.step = this.top;
+    this.hop = 0;
+    this.holding = false;
+    G.timers = [];
+    G.ui.innerHTML = "";
+    this.arrive();
+  },
   // Called by a mini game when it's over.
   finishGame() {
     this.top += STEPS_PER_CLIMB;
