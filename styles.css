@@ -50,21 +50,34 @@ button:hover { background: #1b231e; }
 #home .replay:hover { background: var(--ink-dark); }
 #home :focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
 #home .made-by { margin: 22px 0 0; color: #fff; font-weight: 700; text-shadow: 0 2px 0 var(--ink-dark), 0 0 8px rgba(23, 18, 58, .6); }
-
-/* Problem page: the first thing people see. Black, like the opening, with the game's bold slanted capitals. */
-#problem { --ink-dark: #17123a; --yellow: #ffe600; }
-#problem-card { padding: 0 8px; }
-#problem .by { margin: 0 0 26px; font: italic 400 clamp(1.6rem, 5vw, 2.4rem)/1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .03em; color: var(--yellow); }
-#problem dl { display: grid; gap: 22px; margin: 0 0 34px; }
-#problem dt { font: italic 400 clamp(1.3rem, 3.6vw, 1.8rem)/1.1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .02em; color: #fff; }
-#problem dd { margin: 8px 0 0; padding: 12px 18px; background: var(--ink-dark); border-left: 5px solid var(--yellow); border-radius: 4px; font-size: 1.1rem; line-height: 1.55; }
-#go { display: block; width: min(300px, 100%); min-height: 70px; border: 0; border-radius: 4px; background: linear-gradient(#fff56b, var(--yellow) 45%, #ffc400); color: var(--ink-dark); font: italic 400 2.1rem Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .04em; transform: skewX(-6deg); box-shadow: 0 6px 0 #c98700; }
-#go:hover { background: linear-gradient(#fffbb0, #fff03d 45%, #ffd23e); }
-#go:active { transform: skewX(-6deg) translateY(4px); box-shadow: 0 2px 0 #c98700; }
-#problem :focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   #home-bg .rays, #home-bg .cloud, #start { animation: none; }
   #home h1 { animation-name: fade; }
+}
+
+/* First page: the teacher's sample card. A white 16:9 slide on granite, Inter, burnt-orange and granite cards. */
+#problem { --stone: #f2f1ee; --ink: #212327; --muted: #5f636a; --acc: #b8532f; --granite: #2a2c30; position: fixed; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; overflow: auto; background: var(--granite); color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+#problem .slide { width: min(100vw, calc(100vh * 16 / 9)); height: min(calc(100vw * 9 / 16), 100vh); display: flex; flex-direction: column; padding: 5.5% 6%; background: #fff; font-size: min(1.9vw, calc(100vh * .034)); overflow: hidden; }
+#problem .who { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; border-bottom: 3px solid var(--ink); padding-bottom: .5em; }
+#problem .who h1 { margin: 0; font-family: inherit; font-size: 2.6em; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+#problem .who span { color: var(--muted); font-weight: 600; }
+#problem .body { flex: 1; display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.2em; align-items: center; padding-top: 1.4em; }
+#problem .ps { display: grid; gap: .8em; }
+#problem .ps div { border-left: .3em solid var(--acc); padding: .2em 0 .2em .9em; }
+#problem .ps b { display: block; font-size: .85em; color: var(--acc); font-weight: 800; letter-spacing: .01em; }
+#problem .ps p { margin: .15em 0 0; font-size: .9em; line-height: 1.3; }
+#problem .cards { display: grid; gap: 1em; }
+#problem .card { display: block; width: 100%; min-height: 0; margin: 0; padding: 1em 1.3em; border: 0; border-radius: .7em; background: var(--acc); color: #fff; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+#problem .card.alt { background: var(--granite); }
+#problem .card:hover, #problem .card:focus-visible { outline: .2em solid var(--ink); outline-offset: .2em; }
+#problem .card small { display: block; font-size: .8em; font-weight: 700; opacity: .85; }
+#problem .card strong { display: block; margin: .1em 0; font-size: 1.75em; line-height: 1.1; }
+#problem .card span { font-size: .95em; opacity: .9; }
+/* Tall screens such as phones: the slide becomes a page and the cards go under the problem */
+@media (max-aspect-ratio: 1/1) {
+  #problem { align-items: flex-start; }
+  #problem .slide { width: 100%; height: auto; min-height: 100%; padding: 28px 22px; font-size: 16px; }
+  #problem .body { grid-template-columns: 1fr; }
 }
 /* The grand opening, in the game's Fortnite look on a black screen:
    bold slanted capitals with thick dark outlines, and cartoon outlines on the trees */

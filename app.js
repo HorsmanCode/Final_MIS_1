@@ -1,6 +1,10 @@
 const $ = (id) => document.getElementById(id);
 
+// The order: the teacher's sample card (name and problem) → the opening (first visit only)
+// → the Fortnite home page → the game.
+
 // ---------- Home page ----------
+// game.js calls showHome() when someone leaves the game.
 function showHome() {
   $("home").hidden = false;
   $("home-card").classList.remove("out");
@@ -8,11 +12,11 @@ function showHome() {
   $("start").focus({ preventScroll: true });
 }
 
-// The problem page comes first, every visit. Continue plays the opening on someone's
-// first visit only, then the home page. If the browser blocks storage, the opening plays every time.
+// ---------- First page: the sample card ----------
+// The solution card plays the opening on someone's first visit, then shows the home page.
+// After that it goes straight to the home page. If the browser blocks storage, the opening plays every time.
 let seen = false;
 try { seen = localStorage.getItem("seenIntro") === "yes"; } catch {}
-$("go").focus({ preventScroll: true });
 $("go").onclick = () => {
   $("problem").hidden = true;
   if (seen) {
@@ -25,6 +29,14 @@ $("go").onclick = () => {
     });
   }
 };
+
+// The presentation's solution card links to #play: skip straight to the home page and its Start button.
+if (location.hash === "#play") {
+  $("problem").hidden = true;
+  showHome();
+} else {
+  $("go").focus({ preventScroll: true });
+}
 
 $("replay").onclick = () => {
   $("home").hidden = true;

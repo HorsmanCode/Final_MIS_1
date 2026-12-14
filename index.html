@@ -4,21 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Does your environment reflect your goals?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="game.css">
 </head>
 <body>
   <main>
-    <!-- The first page everyone sees: the problem this project solves, in three lines -->
-    <section id="problem" class="screen">
-      <div id="problem-card" class="fade">
-        <p class="by">Nathaniel Horsman</p>
-        <dl>
-          <div><dt>The problem:</dt><dd>The problem I'm solving is increasing individuals' awareness of if their environment is pushing them toward their personal goals to promote environments that lead to success for youth.</dd></div>
-          <div><dt>How I found it:</dt><dd>I noticed in high school certain people were bound for success and others struggled to have a healthy environment, people, and habits that led them to be unable to attend college.</dd></div>
-          <div><dt>What "fixed" looks like:</dt><dd>Hopefully this will make individuals question how their environment is affecting their life and through that reflection inspire change. Change doesn't happen overnight but through a series of continuous reflections.</dd></div>
-        </dl>
-        <button id="go">Continue</button>
+    <!-- First page: the teacher's sample card. Name, the problem in three lines, and two cards. -->
+    <section id="problem" aria-label="The problem">
+      <div class="slide">
+        <div class="who"><h1>Nathaniel Horsman</h1><span>BMIS 235 · Final Project</span></div>
+        <div class="body">
+          <div class="ps">
+            <div><b>The problem</b><p>How do you form a healthy environment that promotes your goals?</p></div>
+            <div><b>How I found it</b><p>I noticed in high school certain people were bound for success and others struggled to have a healthy social life, consistent effort and an inability to focus.</p></div>
+            <div><b>What "fixed" looks like</b><p>Hopefully this will make individuals question how their environment is affecting their life and through that reflection inspire change. Change doesn't happen overnight but through a series of continuous reflections.</p></div>
+          </div>
+          <div class="cards">
+            <button class="card" id="go" type="button"><small>Card 1</small><strong>The solution →</strong><span>Does your environment reflect your goals? A game with three challenges: social, focus and consistency.</span></button>
+            <a class="card alt" href="presentation.html#takeaways"><small>Card 2</small><strong>Takeaways →</strong><span>What I learned, and what was hardest.</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -107,7 +115,7 @@
         <p class="lead">Climb to your goal through three challenges: <b class="t1">social</b>, <b class="t2">focus</b> and <b class="t3">consistency</b>.</p>
         <button id="start">Start</button>
         <button class="replay" id="replay">Replay opening</button>
-        <p class="made-by">Made by Nathaniel Horsman</p>
+        <p class="made-by">Made by Nathaniel Horsman · <a href="presentation.html">Presentation</a></p>
       </div>
     </section>
   </main>

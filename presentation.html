@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentation · Nathaniel Horsman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+  <style>
+    /* Same format and style as the course's sample presentation: a clean 16:9 hub slide
+       (name, problem on the left, two cards on the right) and a takeaways slide with a back button.
+       Granite, white and burnt-orange cards; Inter. */
+    :root { --bg: #fff; --stone: #f2f1ee; --ink: #212327; --muted: #5f636a; --line: #dedcd7; --acc: #b8532f; --granite: #2a2c30; }
+    * { box-sizing: border-box; min-width: 0; }
+    html, body { margin: 0; height: 100%; background: var(--granite); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); overflow: hidden; }
+    .deck { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .slide { display: none; width: min(100vw, calc(100vh * 16 / 9)); height: min(calc(100vw * 9 / 16), 100vh); background: var(--bg); padding: 5.5% 6%; font-size: min(1.9vw, calc(100vh * .034)); position: relative; overflow: hidden; }
+    .slide.on { display: flex; flex-direction: column; }
+    .who { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid var(--ink); padding-bottom: .5em; }
+    .who h1 { font-size: 2.6em; line-height: 1; margin: 0; letter-spacing: -.02em; font-weight: 800; }
+    .who span { color: var(--muted); font-weight: 600; }
+    .body { flex: 1; display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.2em; align-items: center; padding-top: 1.4em; }
+    .ps { display: grid; gap: .8em; }
+    .ps div { border-left: .3em solid var(--acc); padding: .2em 0 .2em .9em; }
+    .ps b { display: block; font-size: .85em; color: var(--acc); font-weight: 800; letter-spacing: .01em; }
+    .ps p { margin: .15em 0 0; font-size: .9em; line-height: 1.3; }
+    .cards { display: grid; gap: 1em; }
+    .card { display: block; text-decoration: none; color: #fff; background: var(--acc); border-radius: .7em; padding: 1.2em 1.3em; border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+    .card.alt { background: var(--granite); }
+    .card:hover, .card:focus-visible { outline: .2em solid var(--ink); outline-offset: .2em; }
+    .card small { display: block; font-size: .8em; font-weight: 700; opacity: .85; }
+    .card strong { display: block; font-size: 1.9em; line-height: 1.1; margin: .15em 0; }
+    .card span { font-size: .95em; opacity: .9; }
+    .tk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; flex: 1; align-content: start; padding-top: 1.4em; }
+    .tk div { background: var(--stone); border-radius: .7em; padding: 1.1em; }
+    .tk b { display: block; font-size: 1.25em; line-height: 1.2; margin-bottom: .4em; }
+    .tk p { margin: 0; line-height: 1.35; }
+    .ph { color: var(--muted); font-style: italic; }
+    .back { align-self: flex-start; margin-top: 1em; font: 800 1em Inter, system-ui, sans-serif; background: var(--ink); color: #fff; border: 0; border-radius: .5em; padding: .6em 1.1em; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- Landing slide -->
+    <section class="slide on" id="home">
+      <div class="who"><h1>Nathaniel Horsman</h1><span>BMIS 235 · Final Project</span></div>
+      <div class="body">
+        <div class="ps">
+          <div><b>The problem</b><p>How do you form a healthy environment that promotes your goals?</p></div>
+          <div><b>How I found it</b><p>I noticed in high school certain people were bound for success and others struggled to have a healthy social life, consistent effort and an inability to focus.</p></div>
+          <div><b>What "fixed" looks like</b><p>Hopefully this will make individuals question how their environment is affecting their life and through that reflection inspire change. Change doesn't happen overnight but through a series of continuous reflections.</p></div>
+        </div>
+        <div class="cards">
+          <a class="card" href="./#play"><small>Card 1</small><strong>The solution →</strong><span>Does your environment reflect your goals? A game with three challenges: social, focus and consistency.</span></a>
+          <a class="card alt" href="#takeaways" data-go="takeaways"><small>Card 2</small><strong>Takeaways →</strong><span>What I learned, and what was hardest.</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Takeaways slide -->
+    <section class="slide" id="takeaways">
+      <div class="who"><h1>Takeaways</h1><span>Nathaniel Horsman</span></div>
+      <div class="tk">
+        <div><b>What did this make me think?</b><p class="ph">What do you see differently now about the problem, or about building things?</p></div>
+        <div><b>The biggest lesson</b><p class="ph">What would you tell someone starting this project tomorrow?</p></div>
+        <div><b>The hardest part</b><p class="ph">What was hardest, and how did you get through it?</p></div>
+      </div>
+      <button class="back" type="button" data-go="home">← Back to home</button>
+    </section>
+  </div>
+
+  <script>
+    // Switch slides like the sample: the cards and back button swap slides, Escape returns home.
+    {
+      const go = (id) => {
+        document.querySelectorAll(".slide").forEach((s) => s.classList.toggle("on", s.id === id));
+        try { history.replaceState(null, "", "#" + id); } catch (e) {}
+      };
+      document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); go(b.dataset.go); }));
+      const h = location.hash.slice(1);
+      if (["home", "takeaways"].includes(h)) go(h);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") go("home"); });
+    }
+  </script>
+</body>
+</html>
