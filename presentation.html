@@ -32,12 +32,13 @@
     .card small { display: block; font-size: .8em; font-weight: 700; opacity: .85; }
     .card strong { display: block; font-size: 1.9em; line-height: 1.1; margin: .15em 0; }
     .card span { font-size: .95em; opacity: .9; }
-    .tk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; flex: 1; align-content: start; padding-top: 1.4em; }
+    .tk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; align-content: start; padding-top: 1.4em; }
+    .big { margin: 1.2em 0 1em; padding: .2em 0 .2em .9em; border-left: .3em solid var(--acc); font-size: 1.3em; font-weight: 700; line-height: 1.35; }
     .tk div { background: var(--stone); border-radius: .7em; padding: 1.1em; }
     .tk b { display: block; font-size: 1.25em; line-height: 1.2; margin-bottom: .4em; }
     .tk p { margin: 0; line-height: 1.35; }
     .ph { color: var(--muted); font-style: italic; }
-    .back { align-self: flex-start; margin-top: 1em; font: 800 1em Inter, system-ui, sans-serif; background: var(--ink); color: #fff; border: 0; border-radius: .5em; padding: .6em 1.1em; cursor: pointer; }
+    .back { align-self: flex-start; margin-top: auto; font: 800 1em Inter, system-ui, sans-serif; background: var(--ink); color: #fff; border: 0; border-radius: .5em; padding: .6em 1.1em; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -47,9 +48,9 @@
       <div class="who"><h1>Nathaniel Horsman</h1><span>BMIS 235 · Final Project</span></div>
       <div class="body">
         <div class="ps">
-          <div><b>The problem</b><p>How do you form a healthy environment that promotes your goals?</p></div>
-          <div><b>How I found it</b><p>I noticed in high school certain people were bound for success and others struggled to have a healthy social life, consistent effort and an inability to focus.</p></div>
-          <div><b>What "fixed" looks like</b><p>Hopefully this will make individuals question how their environment is affecting their life and through that reflection inspire change. Change doesn't happen overnight but through a series of continuous reflections.</p></div>
+          <div><b>The problem</b><p>How do youth form a healthy environment that promotes their goals?</p></div>
+          <div><b>How I found it</b><p>In high school certain people were bound for success and others struggled to have a healthy social life, consistent effort and an ability to focus.</p></div>
+          <div><b>What "fixed" looks like</b><p>Promote individuals to question how their environment is affecting their life and through that reflection inspire change. Change doesn't happen overnight but through a series of continuous reflections.</p></div>
         </div>
         <div class="cards">
           <a class="card" href="./#play"><small>Card 1</small><strong>The solution →</strong><span>Does your environment reflect your goals? A game with three challenges: social, focus and consistency.</span></a>
@@ -66,6 +67,7 @@
         <div><b>The biggest lesson</b><p class="ph">What would you tell someone starting this project tomorrow?</p></div>
         <div><b>The hardest part</b><p class="ph">What was hardest, and how did you get through it?</p></div>
       </div>
+      <p class="big">The reduction of barriers increases the importance of the conceptualization of the problem and solution.</p>
       <button class="back" type="button" data-go="home">← Back to home</button>
     </section>
   </div>
