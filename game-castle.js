@@ -221,6 +221,6 @@ const castle = {
 
 MINIGAMES.push({
   name: "Guard the castle",
-  about: "Five people want into your castle of gold. Read each ID card, then accept the ones who'll add to your gold and reject the ones who'll steal it.",
+  about: "Five people want to get into your castle of gold. Read each ID card, then accept the ones who'll add to your gold and reject the ones who'll steal it.",
   scene: castle
 });

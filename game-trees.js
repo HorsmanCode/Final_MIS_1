@@ -169,7 +169,7 @@ const trees = {
     burst(won ? you : other, 150, won ? 90 : 40, { colors: ["#5dff6b", "#b6ff5d", "#ffe600"], speed: 600, life: 2, size: 12 });
     const times = `${this.buckets} ${this.buckets === 1 ? "time" : "times"}`;
     const why = this.buckets
-      ? `<p>The giant bucket looked like winning, and you used it ${times}. But the growth faded and the roots stayed shallow. Your rival gave a little water <b>every single day</b>.</p>`
+      ? `<p>The giant bucket looked like it was winning, and you used it ${times}. But the growth faded and the roots stayed shallow. Your rival gave a little water <b>every single day</b>.</p>`
       : `<p>Your tree went dry on ${this.missed} of ${WATER_DAYS} days. Your rival gave a little water <b>every single day</b>.</p>`;
     G.after(2.4, () => {
       const card = G.card(won ? {
@@ -291,6 +291,6 @@ const trees = {
 
 MINIGAMES.push({
   name: "Beat the other tree",
-  about: "Grow a bigger tree than your rival. Each day, give it a small drink or dump on the giant bucket, which uses up three days of water. You choose.",
+  about: "Grow a bigger tree than your rival. Each day, give it a small drink or use the giant bucket, which uses up three days of water. You choose.",
   scene: trees
 });
