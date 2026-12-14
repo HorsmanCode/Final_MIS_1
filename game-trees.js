@@ -1,4 +1,4 @@
-// Mini game 3: the two trees (routine and consistency).
+// Mini game 3: the two trees (consistency).
 // For 12 days the player picks a small drink or the giant bucket, then a 3-day heat wave hits.
 // Small drinks grow the roots, and a streak of them grows faster each day. The bucket makes
 // the tree shoot up ("puff"), but that growth fades, it uses up 3 days of water, and it

@@ -6,12 +6,14 @@ The problem I'm solving is increasing young adults' awareness of whether their e
 
 ## How it works
 
-A yes/no quiz with 15 questions in five categories: physical, social, routine, mental and resources. Questions appear one at a time. The end shows a score, a tree of the answers, and advice with a research source for each "no".
+An opening shows the idea behind the game, "a tree falls the way it leans": two saplings lean opposite ways through three themes (social, focus and consistency), and one grows strong while the other falls. The home page has one Start button that opens the game.
+
+In the game you climb a staircase to your goal through three mini games:
+
+1. **Guard the castle** (social): choose who gets through the gate.
+2. **Stay focused** (focus): finish typing while your phone tries to distract you.
+3. **Beat the other tree** (consistency): small daily watering beats one giant bucket.
 
 ## Run it
 
 Open `index.html` in a browser. There is nothing to install.
-
-## Edit it
-
-All questions, advice and sources are in `questions.js`.

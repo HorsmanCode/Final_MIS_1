@@ -10,7 +10,73 @@
 <body>
   <main>
     <div id="intro" class="intro" hidden>
-      <div id="cats"></div>
+      <!-- Step 1: "A tree falls the way it leans." Two saplings lean opposite ways and end up very differently. -->
+      <div id="themes">
+        <svg class="lean" viewBox="0 0 600 360" aria-hidden="true">
+          <defs>
+            <linearGradient id="bark" x1="0" x2="1"><stop offset="0" stop-color="#7a4f2a"/><stop offset=".45" stop-color="#a8713f"/><stop offset="1" stop-color="#5a3518"/></linearGradient>
+            <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2614"/><stop offset="1" stop-color="#3a2614" stop-opacity="0"/></linearGradient>
+            <radialGradient id="sunglow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+          </defs>          <circle class="glow" cx="556" cy="46" r="90" fill="url(#sunglow)"/>
+          <circle class="sun" cx="556" cy="46" r="22"/>
+          <g class="storm"><ellipse cx="60" cy="52" rx="44" ry="20"/><ellipse cx="98" cy="40" rx="34" ry="22"/><ellipse cx="128" cy="56" rx="30" ry="16"/></g>          <ellipse class="shade" cx="170" cy="262" rx="62" ry="7"/>
+          <!-- The left tree snaps above its stump: the stump stays put and the rest tips over the stump's left edge -->
+          <g transform="translate(170 260)"><path class="roots" d="M-30 2Q-14 -2 -10 -16L10 -16Q14 -2 30 2Z"/><path class="splinter" d="M-10 -16l3-8 3 5 4-9 3 7 3-5 4 10Z"/></g>
+          <g transform="translate(160 244)"><g class="tree bad"><g transform="translate(10 16)">
+            <path class="roots" d="M-10 -15C-8 -44 -7 -70 -6 -96L6 -96C7 -70 8 -44 10 -15Z"/>
+              <path class="bark-lines" d="M-3 -20c-1-14 1-26 0-40M3 -46c1-10-1-20 0-30M-5 -8c3-3 6-3 9 0"/>
+              <path class="limbs" d="M-4 -64Q-20 -78 -36 -92M-3 -74Q-14 -90 -18 -112M4 -72Q18 -86 34 -100M3 -84Q12 -102 18 -122M0 -94L0 -132"/>
+            <g class="leaves green"><g class="f-back"><circle cx="-36" cy="-96" r="30"/><circle cx="34" cy="-104" r="30"/><circle cx="0" cy="-122" r="36"/><circle cx="-22" cy="-140" r="28"/><circle cx="22" cy="-142" r="28"/><circle cx="-48" cy="-118" r="23"/><circle cx="48" cy="-124" r="23"/><circle cx="0" cy="-150" r="24"/><circle cx="-14" cy="-100" r="26"/><circle cx="16" cy="-112" r="28"/></g><g class="f-mid"><circle cx="-39" cy="-100" r="25"/><circle cx="31" cy="-108" r="25"/><circle cx="-3" cy="-126" r="31"/><circle cx="-25" cy="-144" r="23"/><circle cx="19" cy="-146" r="23"/><circle cx="-51" cy="-122" r="18"/><circle cx="45" cy="-128" r="18"/><circle cx="-3" cy="-154" r="19"/><circle cx="-17" cy="-104" r="21"/><circle cx="13" cy="-116" r="23"/></g><g class="f-hi"><circle cx="-45" cy="-108" r="11"/><circle cx="25" cy="-116" r="11"/><circle cx="-9" cy="-134" r="13"/><circle cx="-31" cy="-152" r="10"/><circle cx="13" cy="-154" r="10"/><circle cx="-57" cy="-130" r="8"/><circle cx="39" cy="-136" r="8"/><circle cx="-9" cy="-162" r="8"/><circle cx="-23" cy="-112" r="9"/><circle cx="7" cy="-124" r="10"/></g></g>
+            <g class="leaves dry"><g class="f-back"><circle cx="-36" cy="-96" r="30"/><circle cx="34" cy="-104" r="30"/><circle cx="0" cy="-122" r="36"/><circle cx="-22" cy="-140" r="28"/><circle cx="22" cy="-142" r="28"/><circle cx="-48" cy="-118" r="23"/><circle cx="48" cy="-124" r="23"/><circle cx="0" cy="-150" r="24"/><circle cx="-14" cy="-100" r="26"/><circle cx="16" cy="-112" r="28"/></g><g class="f-mid"><circle cx="-39" cy="-100" r="25"/><circle cx="31" cy="-108" r="25"/><circle cx="-3" cy="-126" r="31"/><circle cx="-25" cy="-144" r="23"/><circle cx="19" cy="-146" r="23"/><circle cx="-51" cy="-122" r="18"/><circle cx="45" cy="-128" r="18"/><circle cx="-3" cy="-154" r="19"/><circle cx="-17" cy="-104" r="21"/><circle cx="13" cy="-116" r="23"/></g><g class="f-hi"><circle cx="-45" cy="-108" r="11"/><circle cx="25" cy="-116" r="11"/><circle cx="-9" cy="-134" r="13"/><circle cx="-31" cy="-152" r="10"/><circle cx="13" cy="-154" r="10"/><circle cx="-57" cy="-130" r="8"/><circle cx="39" cy="-136" r="8"/><circle cx="-9" cy="-162" r="8"/><circle cx="-23" cy="-112" r="9"/><circle cx="7" cy="-124" r="10"/></g></g>
+          </g></g></g>          <ellipse class="shade" cx="430" cy="262" rx="62" ry="7"/>
+          <g transform="translate(430 260)"><g class="tree good">
+            <path class="roots" d="M-30 2Q-14 -2 -10 -16C-8 -44 -7 -70 -6 -96L6 -96C7 -70 8 -44 10 -16Q14 -2 30 2Z"/>
+              <path class="bark-lines" d="M-3 -20c-1-14 1-26 0-40M3 -46c1-10-1-20 0-30M-5 -8c3-3 6-3 9 0"/>
+              <path class="limbs" d="M-4 -64Q-20 -78 -36 -92M-3 -74Q-14 -90 -18 -112M4 -72Q18 -86 34 -100M3 -84Q12 -102 18 -122M0 -94L0 -132"/>
+            <g class="leaves green"><g class="f-back"><circle cx="-36" cy="-96" r="30"/><circle cx="34" cy="-104" r="30"/><circle cx="0" cy="-122" r="36"/><circle cx="-22" cy="-140" r="28"/><circle cx="22" cy="-142" r="28"/><circle cx="-48" cy="-118" r="23"/><circle cx="48" cy="-124" r="23"/><circle cx="0" cy="-150" r="24"/><circle cx="-14" cy="-100" r="26"/><circle cx="16" cy="-112" r="28"/></g><g class="f-mid"><circle cx="-39" cy="-100" r="25"/><circle cx="31" cy="-108" r="25"/><circle cx="-3" cy="-126" r="31"/><circle cx="-25" cy="-144" r="23"/><circle cx="19" cy="-146" r="23"/><circle cx="-51" cy="-122" r="18"/><circle cx="45" cy="-128" r="18"/><circle cx="-3" cy="-154" r="19"/><circle cx="-17" cy="-104" r="21"/><circle cx="13" cy="-116" r="23"/></g><g class="f-hi"><circle cx="-45" cy="-108" r="11"/><circle cx="25" cy="-116" r="11"/><circle cx="-9" cy="-134" r="13"/><circle cx="-31" cy="-152" r="10"/><circle cx="13" cy="-154" r="10"/><circle cx="-57" cy="-130" r="8"/><circle cx="39" cy="-136" r="8"/><circle cx="-9" cy="-162" r="8"/><circle cx="-23" cy="-112" r="9"/><circle cx="7" cy="-124" r="10"/></g></g>
+            
+          </g></g>          <g class="falling"><ellipse cx="150" cy="140" rx="6" ry="3"/><ellipse cx="196" cy="120" rx="6" ry="3"/><ellipse cx="132" cy="112" rx="6" ry="3"/><ellipse cx="184" cy="150" rx="6" ry="3"/></g>
+          <!-- Social: people pulling one tree down, people standing by the other -->
+          <g class="beat social">
+            <g class="pull"><circle cx="92" cy="218" r="8"/><path d="M92 227v16M84 260l8-17 8 17M92 233l26-10"/></g>
+            <g class="pull"><circle cx="62" cy="222" r="8"/><path d="M62 231v14M54 260l8-15 8 15M62 236l26-8"/></g>
+            <g class="friend"><circle cx="498" cy="218" r="8"/><path d="M498 227v16M490 260l8-17 8 17M498 233l-14 8"/></g>
+            <g class="friend"><circle cx="528" cy="218" r="8"/><path d="M528 227v16M520 260l8-17 8 17M528 233l12 8"/></g>
+          </g>
+          <!-- Focus: notifications crowd one tree, the other stands in quiet -->
+          <g class="beat focus">
+            <g class="ping"><rect x="20" y="120" width="70" height="24" rx="12"/><path d="M34 132h42"/></g>
+            <g class="ping"><rect x="214" y="92" width="76" height="24" rx="12"/><path d="M228 104h48"/></g>
+            <g class="ping"><rect x="40" y="176" width="64" height="24" rx="12"/><path d="M54 188h36"/></g>
+            <g class="ping"><rect x="222" y="160" width="66" height="24" rx="12"/><path d="M236 172h38"/></g>
+          </g>
+          <!-- Consistency: water every day for one tree, dry cracked ground for the other -->
+          <g class="beat consistency">
+            <ellipse class="drop" cx="430" cy="40" rx="5" ry="8"/>
+            <ellipse class="drop" cx="430" cy="40" rx="5" ry="8"/>
+            <ellipse class="drop" cx="430" cy="40" rx="5" ry="8"/>
+            <path class="crack" d="M120 262l14 10 12-8 16 12 14-9 18 11 16-10"/>
+          </g>
+          <!-- Underground: soil, and each tree's roots -->
+          <rect class="soil" x="0" y="261" width="600" height="99" fill="url(#soil)"/>
+          <g transform="translate(170 262)"><g class="rootsys dying"><g class="main"><path pathLength="100" d="M0 0C-2 20 -4 42 -2 74"/><path pathLength="100" d="M-6 3C-20 14 -42 22 -64 42"/><path pathLength="100" d="M6 3C22 15 44 24 68 46"/><path pathLength="100" d="M-3 22C-14 36 -24 52 -30 78"/><path pathLength="100" d="M3 26C14 40 26 54 34 80"/></g><g class="fine"><path pathLength="100" d="M-42 24c-8 6-14 14-18 26"/><path pathLength="100" d="M46 28c8 8 14 18 16 28"/><path pathLength="100" d="M-2 48c-8 8-12 18-14 28"/><path pathLength="100" d="M-1 50c6 8 10 16 12 26"/><path pathLength="100" d="M-26 56c-10 4-18 10-24 18"/><path pathLength="100" d="M28 60c10 4 18 10 22 20"/><path pathLength="100" d="M-60 40c-6 2-12 6-16 12"/><path pathLength="100" d="M64 44c6 2 12 8 14 14"/></g></g></g>
+          <g transform="translate(430 262)"><g class="rootsys growing"><g class="main"><path pathLength="100" d="M0 0C-2 20 -4 42 -2 74"/><path pathLength="100" d="M-6 3C-20 14 -42 22 -64 42"/><path pathLength="100" d="M6 3C22 15 44 24 68 46"/><path pathLength="100" d="M-3 22C-14 36 -24 52 -30 78"/><path pathLength="100" d="M3 26C14 40 26 54 34 80"/></g><g class="fine"><path pathLength="100" d="M-42 24c-8 6-14 14-18 26"/><path pathLength="100" d="M46 28c8 8 14 18 16 28"/><path pathLength="100" d="M-2 48c-8 8-12 18-14 28"/><path pathLength="100" d="M-1 50c6 8 10 16 12 26"/><path pathLength="100" d="M-26 56c-10 4-18 10-24 18"/><path pathLength="100" d="M28 60c10 4 18 10 22 20"/><path pathLength="100" d="M-60 40c-6 2-12 6-16 12"/><path pathLength="100" d="M64 44c6 2 12 8 14 14"/></g></g></g>
+          <path class="ground" d="M0 260h600"/>
+          <path class="grass" d="M24 260l-3-12 M24 260l2-14 M45 260l-3-11 M45 260l2-13 M55 260l-3-10 M55 260l2-12 M76 260l-3-9 M76 260l2-11 M97 260l-3-8 M97 260l2-10 M107 260l-3-7 M107 260l2-9 M128 260l-3-6 M128 260l2-8 M149 260l-3-12 M149 260l2-14 M159 260l-3-11 M159 260l2-13 M180 260l-3-10 M180 260l2-12 M190 260l-3-9 M190 260l2-11 M211 260l-3-8 M211 260l2-10 M232 260l-3-7 M232 260l2-9 M242 260l-3-6 M242 260l2-8 M263 260l-3-12 M263 260l2-14 M284 260l-3-11 M284 260l2-13 M294 260l-3-10 M294 260l2-12 M315 260l-3-9 M315 260l2-11 M336 260l-3-8 M336 260l2-10 M346 260l-3-7 M346 260l2-9 M367 260l-3-6 M367 260l2-8 M377 260l-3-12 M377 260l2-14 M398 260l-3-11 M398 260l2-13 M419 260l-3-10 M419 260l2-12 M429 260l-3-9 M429 260l2-11 M450 260l-3-8 M450 260l2-10 M471 260l-3-7 M471 260l2-9 M481 260l-3-6 M481 260l2-8 M502 260l-3-12 M502 260l2-14 M523 260l-3-11 M523 260l2-13 M533 260l-3-10 M533 260l2-12 M554 260l-3-9 M554 260l2-11 M564 260l-3-8 M564 260l2-10 M585 260l-3-7 M585 260l2-9"/>
+        </svg>
+        <div class="captions">
+          <p class="cap c0">A tree falls the way it leans.</p>
+          <p class="cap c1"><b style="color:#5fb0ff">Social</b> Who do you lean on?</p>
+          <p class="cap c2"><b style="color:#c792ff">Focus</b> What pulls at you?</p>
+          <p class="cap c3"><b style="color:#52c584">Consistency</b> What do you keep doing, day after day?</p>
+          <p class="cap c4">Your goals can build you up, or break you down.</p>
+        </div>
+      </div>      <!-- Step 2: the three themes together -->
+      <div id="cats">
+        <div><span class="name" style="color:#5fb0ff">Social</span><p>who you lean on</p></div>
+        <div><span class="name" style="color:#c792ff">Focus</span><p>what pulls at you</p></div>
+        <div><span class="name" style="color:#52c584">Consistency</span><p>what you keep doing every day</p></div>
+      </div>
       <canvas id="particles" aria-hidden="true"></canvas>
       <p class="title">
         <span class="line"><span class="word"><b>Does</b></span> <span class="word"><b style="--wait:.3s">your</b></span></span>
@@ -24,36 +90,13 @@
       <canvas id="hyperspace" aria-hidden="true"></canvas>
       <div id="home-card" class="fade">
         <h1>Does your environment reflect your goals?</h1>
-        <div class="buttons">
-          <button class="choice" id="quiz">Quiz</button>
-          <button class="choice" id="game">Game</button>
-        </div>
-       <button class="link" id="replay">Replay opening</button>
+        <p class="lead">Climb to your goal through three challenges: social, focus and consistency.</p>
+        <button class="primary" id="start">Start</button>
+        <button class="link" id="replay">Replay opening</button>
       </div>
     </section>
-
-    <section id="start" class="screen" hidden>
-      <form id="goal-form" class="fade">
-        <p class="lead">Your environment affects your productivity. Let's see what yours is doing.</p>
-        <label for="goal">What's one goal you're working toward? <span>(optional)</span></label>
-        <input id="goal" maxlength="80" autocomplete="off" placeholder="Pass my statistics class">
-        <p class="note">15 yes or no questions. Your answers stay on this page.</p>
-        <button class="primary">Start</button>
-        <button class="link" id="to-home" type="button">Home</button>
-      </form>
-    </section>
-    <section id="question" class="screen" tabindex="-1" aria-live="polite" hidden></section>
-
-    <div id="results" class="fade" tabindex="-1" hidden>
-      <section id="panel"></section>
-      <section id="tree-wrap">
-        <p id="legend"><span class="yes">✓ Yes</span> <span class="no">✕ No</span></p>
-        <div id="tree"></div>
-      </section>
-    </div>
   </main>
   <div id="game-root" hidden></div>
-  <script src="questions.js"></script>
   <script src="intro.js"></script>
   <script src="hyperspace.js"></script>
   <script src="game.js"></script>

@@ -1,15 +1,15 @@
-// The grand opening: show what every category means, merge them all into the word
-// "environment", then roll in the rest of the title around it.
+// The grand opening: "A tree falls the way it leans." Two saplings lean opposite ways through the
+// game's three themes (social, focus, consistency). Then the theme names merge into the word "environment"
+// and the rest of the title rolls in around it. The scenes are timed in styles.css.
 // playIntro(done) runs it and calls done() once, when it ends or is skipped.
 function playIntro(done) {
-  const MERGE_MS = 8500;              // when the categories start to merge
+  const MERGE_MS = 13600;             // when the themes start to merge (after the scenes in styles.css)
   const FLIGHT_MS = 3000;             // how long the merge takes
   const FORMED_MS = MERGE_MS + 2700;  // when "environment" appears
   const TITLE_MS = FORMED_MS + 1100;  // when the rest of the title rolls in
   const END_MS = TITLE_MS + 5000;     // when the opening ends
   const FADE_MS = 1000;               // matches .intro.leaving in styles.css
   const PARTICLES = 8000;
-  const COLORS = ["#52c584", "#ff8f50", "#5fb0ff", "#c792ff", "#ffd166"];
 
   const intro = document.getElementById("intro");
   const canvas = document.getElementById("particles");
@@ -19,10 +19,6 @@ function playIntro(done) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const timers = [];
   let particles = [], mergeStart, frame, w, h, ended = false;
-
-  document.getElementById("cats").innerHTML = CATEGORIES.map((c, i) =>
-    `<div><span class="name" style="color:${COLORS[i % COLORS.length]}">${c.name}</span><p>${c.meaning}</p></div>`
-  ).join("");
 
   function resize() {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -71,7 +67,7 @@ function playIntro(done) {
           mx: w / 2 + Math.cos(angle) * reach,
           my: h / 2 + Math.sin(angle) * reach,
           wait: Math.random() * 0.3,
-          color: COLORS[n % COLORS.length]
+          color: el.style.color
         };
       })
     );
@@ -118,6 +114,9 @@ function playIntro(done) {
   window.addEventListener("resize", resize);
   window.addEventListener("keydown", onKey);
   skip.onclick = end;
+  // Restart the CSS scenes from the beginning (for Replay opening).
+  intro.className = "intro";
+  void intro.offsetWidth;
   intro.hidden = false;
   if (still) {
     // For people who have asked for less motion: no flying, just fades.
