@@ -8,17 +8,23 @@ function showHome() {
   $("start").focus({ preventScroll: true });
 }
 
-// Play the opening on someone's first visit only. If the browser blocks storage, play it every time.
+// The problem page comes first, every visit. Continue plays the opening on someone's
+// first visit only, then the home page. If the browser blocks storage, the opening plays every time.
 let seen = false;
 try { seen = localStorage.getItem("seenIntro") === "yes"; } catch {}
-if (seen) {
-  showHome();
-} else {
-  playIntro(() => {
-    try { localStorage.setItem("seenIntro", "yes"); } catch {}
+$("go").focus({ preventScroll: true });
+$("go").onclick = () => {
+  $("problem").hidden = true;
+  if (seen) {
     showHome();
-  });
-}
+  } else {
+    playIntro(() => {
+      seen = true;
+      try { localStorage.setItem("seenIntro", "yes"); } catch {}
+      showHome();
+    });
+  }
+};
 
 $("replay").onclick = () => {
   $("home").hidden = true;

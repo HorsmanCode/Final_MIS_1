@@ -49,6 +49,19 @@ button:hover { background: #1b231e; }
 #home .replay { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 4px; background: rgba(23, 18, 58, .75); color: #fff; font-weight: 600; }
 #home .replay:hover { background: var(--ink-dark); }
 #home :focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+#home .made-by { margin: 22px 0 0; color: #fff; font-weight: 700; text-shadow: 0 2px 0 var(--ink-dark), 0 0 8px rgba(23, 18, 58, .6); }
+
+/* Problem page: the first thing people see. Black, like the opening, with the game's bold slanted capitals. */
+#problem { --ink-dark: #17123a; --yellow: #ffe600; }
+#problem-card { padding: 0 8px; }
+#problem .by { margin: 0 0 26px; font: italic 400 clamp(1.6rem, 5vw, 2.4rem)/1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .03em; color: var(--yellow); }
+#problem dl { display: grid; gap: 22px; margin: 0 0 34px; }
+#problem dt { font: italic 400 clamp(1.3rem, 3.6vw, 1.8rem)/1.1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .02em; color: #fff; }
+#problem dd { margin: 8px 0 0; padding: 12px 18px; background: var(--ink-dark); border-left: 5px solid var(--yellow); border-radius: 4px; font-size: 1.1rem; line-height: 1.55; }
+#go { display: block; width: min(300px, 100%); min-height: 70px; border: 0; border-radius: 4px; background: linear-gradient(#fff56b, var(--yellow) 45%, #ffc400); color: var(--ink-dark); font: italic 400 2.1rem Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .04em; transform: skewX(-6deg); box-shadow: 0 6px 0 #c98700; }
+#go:hover { background: linear-gradient(#fffbb0, #fff03d 45%, #ffd23e); }
+#go:active { transform: skewX(-6deg) translateY(4px); box-shadow: 0 2px 0 #c98700; }
+#problem :focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   #home-bg .rays, #home-bg .cloud, #start { animation: none; }
   #home h1 { animation-name: fade; }
