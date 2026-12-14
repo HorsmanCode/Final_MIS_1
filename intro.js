@@ -33,21 +33,24 @@ function playIntro(done) {
   function pointsOn(el, count) {
     const box = el.getBoundingClientRect();
     const style = getComputedStyle(el);
+    // A margin around the text, so slanted letters that lean past its box aren't cut off.
+    const pad = Math.ceil(parseFloat(style.fontSize) * 0.4);
     const off = document.createElement("canvas");
-    off.width = Math.max(1, Math.ceil(box.width));
-    off.height = Math.max(1, Math.ceil(box.height));
+    off.width = Math.max(1, Math.ceil(box.width) + pad * 2);
+    off.height = Math.max(1, Math.ceil(box.height) + pad * 2);
     const o = off.getContext("2d");
-    o.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    const m = o.measureText(el.textContent);
+    o.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const text = style.textTransform === "uppercase" ? el.textContent.toUpperCase() : el.textContent;
+    const m = o.measureText(text);
     const rise = m.fontBoundingBoxAscent, drop = m.fontBoundingBoxDescent;
-    o.fillText(el.textContent, 0, (box.height - rise - drop) / 2 + rise);
+    o.fillText(text, pad + (box.width - m.width) / 2, pad + (box.height - rise - drop) / 2 + rise);
     const data = o.getImageData(0, 0, off.width, off.height).data;
     const inked = [];
     for (let i = 3; i < data.length; i += 4) if (data[i] > 128) inked.push((i - 3) / 4);
     if (!inked.length) return [];
     return Array.from({ length: count }, () => {
       const p = inked[Math.floor(Math.random() * inked.length)];
-      return [box.left + (p % off.width), box.top + Math.floor(p / off.width)];
+      return [box.left - pad + (p % off.width), box.top - pad + Math.floor(p / off.width)];
     });
   }
 
@@ -85,7 +88,7 @@ function playIntro(done) {
       const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       const a = (1 - e) * (1 - e), b = 2 * e * (1 - e), c = e * e;
       ctx.fillStyle = d.color;
-      ctx.fillRect(a * d.x + b * d.mx + c * d.gx, a * d.y + b * d.my + c * d.gy, 2.4, 2.4);
+      ctx.fillRect(a * d.x + b * d.mx + c * d.gx, a * d.y + b * d.my + c * d.gy, 3.4, 3.4);
     }
     if (p < 1.2) frame = requestAnimationFrame(draw);
     else ctx.clearRect(0, 0, w, h);

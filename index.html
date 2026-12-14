@@ -87,18 +87,18 @@
     </div>
 
     <section id="home" class="screen" hidden>
-      <canvas id="hyperspace" aria-hidden="true"></canvas>
+      <!-- Fortnite-style backdrop, all CSS: a sky, turning sun rays and clouds -->
+      <div id="home-bg" aria-hidden="true"><i class="rays"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
       <div id="home-card" class="fade">
-        <h1>Does your environment reflect your goals?</h1>
-        <p class="lead">Climb to your goal through three challenges: social, focus and consistency.</p>
-        <button class="primary" id="start">Start</button>
-        <button class="link" id="replay">Replay opening</button>
+        <h1><span>Does your <em class="hot">environment</em></span> <span>reflect your <em class="hot">goals</em>?</span></h1>
+        <p class="lead">Climb to your goal through three challenges: <b class="t1">social</b>, <b class="t2">focus</b> and <b class="t3">consistency</b>.</p>
+        <button id="start">Start</button>
+        <button class="replay" id="replay">Replay opening</button>
       </div>
     </section>
   </main>
   <div id="game-root" hidden></div>
   <script src="intro.js"></script>
-  <script src="hyperspace.js"></script>
   <script src="game.js"></script>
   <script src="game-castle.js"></script>
   <script src="game-focus.js"></script>

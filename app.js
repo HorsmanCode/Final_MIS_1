@@ -4,7 +4,6 @@ const $ = (id) => document.getElementById(id);
 function showHome() {
   $("home").hidden = false;
   $("home-card").classList.remove("out");
-  startHyperspace();
   window.scrollTo(0, 0);
   $("start").focus({ preventScroll: true });
 }

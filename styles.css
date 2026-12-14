@@ -9,13 +9,11 @@ p { margin: 0 0 12px; }
 a { color: inherit; }
 .lead { font-size: 1.25rem; }
 
-/* The home page sits in the middle of a black screen */
+/* The home page sits in the middle of the screen */
 .screen { min-height: 100vh; min-height: 100dvh; max-width: 720px; margin: 0 auto; padding: 24px 0; display: grid; align-items: center; }
 
 button { font: inherit; font-weight: 600; min-height: 48px; padding: 10px 22px; border-radius: 8px; border: 2px solid var(--soft); background: transparent; color: var(--ink); cursor: pointer; }
 button:hover { background: #1b231e; }
-.primary { background: var(--ink); border-color: var(--ink); color: #000; }
-.primary:hover { background: #cfd9d2; }
 .link { border: 0; padding: 10px 4px; margin-top: 10px; text-decoration: underline; font-weight: 400; color: var(--soft); }
 :focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
 
@@ -25,19 +23,43 @@ button:hover { background: #1b231e; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes out { from { opacity: 1; } to { opacity: 0; } }
 
-/* Home page */
-#hyperspace { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .3; animation: fade-in 2s ease; }
-@keyframes fade-in { from { opacity: 0; } }
-#home-card { position: relative; text-align: center; }
-#home h1, #home .lead, #home .link { color: var(--ink); text-shadow: 0 0 8px #000, 0 0 8px #000; }
-#home .lead { max-width: 30em; margin: 0 auto; }
-#start { display: block; width: min(380px, 100%); min-height: 88px; margin: 32px auto 8px; font-size: 1.6rem; letter-spacing: .04em; box-shadow: 0 0 0 6px rgba(150, 205, 255, .25), 0 0 40px rgba(150, 205, 255, .35); }
-
-/* The grand opening */
-.intro { position: fixed; inset: 0; background: #000; overflow: hidden; user-select: none; -webkit-user-select: none; }
+/* Home page: the game's Fortnite look. Bold slanted capitals, a bright sky with turning
+   sun rays, puffy clouds and a big yellow button. */
+#home { --ink-dark: #17123a; --yellow: #ffe600; position: relative; text-align: center; }
+#home-bg { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 30%, #9be8ff 0, #36a2ff 28%, #2d5fe0 55%, #3a1fb0 85%, #26105e); }
+#home-bg .rays { position: absolute; left: 50%; top: 30%; width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax; background: repeating-conic-gradient(rgba(255, 255, 255, .13) 0 7.5deg, transparent 7.5deg 15deg); animation: spin 60s linear infinite; }
+#home-bg .cloud { position: absolute; width: 300px; height: 110px; border-radius: 60px; background: #fff; box-shadow: 0 10px 0 #cfe4ff; opacity: .95; animation: drift 40s linear infinite; }
+#home-bg .cloud::before, #home-bg .cloud::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
+#home-bg .cloud::before { width: 130px; height: 130px; left: 40px; top: -60px; }
+#home-bg .cloud::after { width: 100px; height: 100px; left: 150px; top: -40px; }
+#home-bg .c1 { left: -8%; bottom: 6%; } #home-bg .c2 { right: -6%; bottom: 14%; transform: scale(.8); animation-duration: 55s; animation-direction: reverse; } #home-bg .c3 { left: 12%; top: 10%; transform: scale(.55); opacity: .8; animation-duration: 70s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { 50% { translate: 40px 0; } }
+#home-card { position: relative; padding: 0 8px; }
+#home h1 { margin: 0 0 22px; font: italic 400 clamp(2.6rem, 9vw, 5.4rem)/.95 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .01em; color: #fff; -webkit-text-stroke: 10px var(--ink-dark); paint-order: stroke fill; text-shadow: 0 8px 0 var(--ink-dark); transform: rotate(-3deg); animation: slam .7s cubic-bezier(.2, 1.5, .4, 1) both; }
+#home h1 span { display: block; }
+#home h1 .hot { color: var(--yellow); }
+@keyframes slam { from { opacity: 0; transform: scale(2.4) rotate(8deg); } }
+#home .lead { display: inline-block; max-width: 32em; margin: 0; padding: 10px 20px; font-weight: 700; color: #fff; background: rgba(23, 18, 58, .78); border-radius: 6px; transform: skewX(-6deg); box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+#home .lead b { font-weight: 800; } .t1 { color: #7cc4ff; } .t2 { color: #d8a8ff; } .t3 { color: #6bea9a; }
+#start { display: block; width: min(360px, 100%); min-height: 90px; margin: 34px auto 14px; border: 0; border-radius: 4px; background: linear-gradient(#fff56b, var(--yellow) 45%, #ffc400); color: var(--ink-dark); font: italic 400 2.8rem Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .04em; transform: skewX(-6deg); box-shadow: 0 7px 0 #c98700, 0 14px 28px rgba(0, 0, 0, .35); animation: glow 1.6s ease-in-out infinite; }
+#start:hover { background: linear-gradient(#fffbb0, #fff03d 45%, #ffd23e); }
+#start:active { transform: skewX(-6deg) translateY(5px); box-shadow: 0 2px 0 #c98700; }
+@keyframes glow { 50% { box-shadow: 0 7px 0 #c98700, 0 14px 28px rgba(0, 0, 0, .35), 0 0 0 8px rgba(255, 230, 0, .35); } }
+#home .replay { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 4px; background: rgba(23, 18, 58, .75); color: #fff; font-weight: 600; }
+#home .replay:hover { background: var(--ink-dark); }
+#home :focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  #home-bg .rays, #home-bg .cloud, #start { animation: none; }
+  #home h1 { animation-name: fade; }
+}
+/* The grand opening, in the game's Fortnite look on a black screen:
+   bold slanted capitals with thick dark outlines, and cartoon outlines on the trees */
+.intro { --ink-dark: #17123a; position: fixed; inset: 0; background: #000; overflow: hidden; user-select: none; -webkit-user-select: none; }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .intro::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle, #fff6e0, #e9c47c 30%, transparent 75%); }
-.intro #skip { position: absolute; right: 20px; bottom: 16px; }
+.intro #skip { position: absolute; right: 20px; bottom: 16px; min-height: 44px; padding: 6px 16px; margin: 0; border: 0; border-radius: 4px; background: rgba(23, 18, 58, .75); color: #fff; font-weight: 600; text-decoration: none; }
+.intro #skip:hover { background: var(--ink-dark); }
 /* Step 1: "A tree falls the way it leans." MERGE_MS in intro.js waits for it.
    Times: the saying 0.4-3.2s, Social 3.2-5.2s, Focus 5.2-7.2s, Consistency 7.2-9.2s,
    one tree falls and the other thrives 9.2-11.8s. The trees use one 11s timeline from 0.4s. */
@@ -45,7 +67,7 @@ button:hover { background: #1b231e; }
 .lean { width: min(760px, 94vw); max-height: 58vh; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .lean * { transform-box: fill-box; transform-origin: center; }
 .lean .sun { fill: #ffe08a; stroke: none; animation: shine 11s .4s both; }
-.lean .storm { fill: #3b3f5c; stroke: none; animation: gather 11s .4s both; }
+.lean .storm { fill: #4a4f72; stroke: none; animation: gather 11s .4s both; }
 /* Roots: they draw outward from the trunk. The right tree's spread wide and thick;
    the left tree's pull back, thin out and go grey. Same 11s timeline as the trees. */
 .lean .soil { stroke: none; }
@@ -59,18 +81,20 @@ button:hover { background: #1b231e; }
 @keyframes root-grow { 0%, 25% { stroke-dashoffset: 70; } 43% { stroke-dashoffset: 48; } 62% { stroke-dashoffset: 26; } 83%, 100% { stroke-dashoffset: 0; } }
 @keyframes root-spread { 0%, 25% { transform: none; } 100% { transform: scale(1.3); } }
 @keyframes root-shrink { 0%, 25% { stroke-dashoffset: 70; } 43% { stroke-dashoffset: 72; } 62% { stroke-dashoffset: 76; } 83%, 100% { stroke-dashoffset: 84; } }
-@keyframes root-wither { 0%, 25% { stroke: #c99358; opacity: 1; transform: none; } 62% { stroke: #8a6a4a; } 100% { stroke: #8a7d70; opacity: .8; transform: scale(.7); } }.lean .glow { stroke: none; animation: shine 11s .4s both; }
-.lean .ground { stroke: rgba(242, 245, 242, .3); }
-.lean .grass { stroke: #3f8f55; stroke-width: 2; }
-.lean .shade { fill: rgba(82, 197, 132, .14); stroke: none; }
+@keyframes root-wither { 0%, 25% { stroke: #c99358; opacity: 1; transform: none; } 62% { stroke: #8a6a4a; } 100% { stroke: #8a7d70; opacity: .8; transform: scale(.7); } }
+.lean .glow { stroke: none; animation: shine 11s .4s both; }
+.lean .ground { stroke: rgba(242, 245, 242, .45); stroke-width: 3; }
+.lean .grass { stroke: #2f9e4f; stroke-width: 3; }
+.lean .shade { fill: rgba(23, 18, 58, .25); stroke: none; }
 /* The trees: a tapered trunk with roots and limbs, and three layers of leaves */
 .lean .tree { transform-origin: 50% 100%; }
-.lean .roots { fill: url(#bark); stroke: #3a2210; stroke-width: 1.5; }
-.lean .splinter { fill: #d9a56a; stroke: #3a2210; stroke-width: 1.5; animation: snap 11s .4s both; }
+.lean .roots { fill: url(#bark); stroke: var(--ink-dark); stroke-width: 3; }
+.lean .splinter { fill: #d9a56a; stroke: var(--ink-dark); stroke-width: 2.5; animation: snap 11s .4s both; }
 @keyframes snap { 0%, 84% { opacity: 0; } 88%, 100% { opacity: 1; } }
 .lean .bark-lines { stroke: rgba(40, 20, 8, .55); stroke-width: 1.5; }
 .lean .limbs { stroke: #8a5a30; stroke-width: 5; }
-.lean .f-back, .lean .f-mid, .lean .f-hi { stroke: none; }
+.lean .f-mid, .lean .f-hi { stroke: none; }
+.lean .f-back { stroke: var(--ink-dark); stroke-width: 3.5; }
 .lean .f-back { fill: var(--fd); } .lean .f-mid { fill: var(--fm); } .lean .f-hi { fill: var(--fh); opacity: .6; }
 .lean .green { --fd: #1d6b3c; --fm: #34a457; --fh: #8be39a; }
 .lean .dry { --fd: #5e3f18; --fm: #9c7330; --fh: #dcb460; animation: dry 11s .4s both; }
@@ -91,10 +115,13 @@ button:hover { background: #1b231e; }
 .lean .social { animation: cap 2s 3.2s both; }
 .lean .focus { animation: cap 2s 5.2s both; }
 .lean .consistency { animation: cap 2s 7.2s both; }
-.lean .pull, .lean .crack { stroke: #ff8f50; }
-.lean .pull { fill: rgba(255, 143, 80, .25); }
-.lean .friend { stroke: #5fb0ff; fill: rgba(95, 176, 255, .25); }
-.lean .ping { stroke: #c792ff; fill: rgba(242, 245, 242, .08); animation: pop .35s cubic-bezier(.3, 1.8, .5, 1) both; }
+.lean .beat { filter: drop-shadow(0 3px 0 var(--ink-dark)); }
+.lean .pull, .lean .crack { stroke: #ff8f50; stroke-width: 4; }
+.lean .pull { fill: #ff8f50; }
+.lean .friend { stroke: #ffffff; stroke-width: 4; fill: #5fb0ff; }
+.lean .ping rect { fill: #fff; stroke: var(--ink-dark); }
+.lean .ping path { stroke: #8b3dff; stroke-width: 4; }
+.lean .ping { animation: pop .35s cubic-bezier(.3, 1.8, .5, 1) both; }
 .lean .ping:nth-child(1) { animation-delay: 5.3s; } .lean .ping:nth-child(2) { animation-delay: 5.6s; }
 .lean .ping:nth-child(3) { animation-delay: 5.9s; } .lean .ping:nth-child(4) { animation-delay: 6.2s; }
 .lean .calm { stroke: #c792ff; stroke-dasharray: 4 10; }
@@ -106,21 +133,24 @@ button:hover { background: #1b231e; }
 @keyframes fall { 0% { transform: none; opacity: 0; } 15%, 90% { opacity: 1; } 90% { transform: translateY(150px); } 100% { transform: translateY(160px); opacity: 0; } }
 /* The words under the picture, one at a time */
 .captions { display: grid; text-align: center; }
-.cap { grid-area: 1 / 1; margin: 0; opacity: 0; font: italic 700 clamp(1.4rem, 4.6vw, 2.5rem)/1.2 Georgia, serif; text-wrap: balance; }
-.cap b { font-style: normal; display: block; font-size: .75em; letter-spacing: .04em; }
+.cap { grid-area: 1 / 1; margin: 0; opacity: 0; font: italic 400 clamp(1.6rem, 5vw, 3rem)/1.1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .01em; color: #fff; -webkit-text-stroke: 8px var(--ink-dark); paint-order: stroke fill; text-shadow: 0 5px 0 var(--ink-dark); text-wrap: balance; }
+.cap b { display: block; font-weight: 400; font-size: .8em; letter-spacing: .04em; }
 .c0 { animation: cap 2.8s .4s both; }
 .c1 { animation: cap 2s 3.2s both; } .c2 { animation: cap 2s 5.2s both; } .c3 { animation: cap 2s 7.2s both; }
 .c4 { animation: cap 2.4s 9.2s both; }
-@keyframes cap { 0% { opacity: 0; transform: translateY(8px); } 15%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }/* Step 2: the three themes together */
+@keyframes cap { 0% { opacity: 0; transform: translateY(8px); } 15%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+/* Step 2: the three themes together */
 #cats { position: absolute; inset: 0; padding: 24px 24px 64px; display: grid; align-content: center; justify-items: center; gap: clamp(12px, 3vh, 36px); text-align: center; animation: fade 1s 12.1s ease both; }
-#cats .name { font: 700 clamp(2rem, 7vw, 3.6rem)/1.2 Georgia, serif; }
-#cats p { margin: 2px 0 0; font-size: 1.2rem; text-wrap: balance; }
+#cats .name { display: block; font: italic 400 clamp(2.4rem, 9vw, 4.4rem)/1.05 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; -webkit-text-stroke: 9px var(--ink-dark); paint-order: stroke fill; text-shadow: 0 6px 0 var(--ink-dark); }
+#cats p { display: inline-block; margin: 6px 0 0; padding: 4px 14px; font-size: 1.15rem; font-weight: 700; color: #fff; background: rgba(23, 18, 58, .78); border-radius: 4px; transform: skewX(-6deg); text-wrap: balance; }
 /* Then they break into particles */
 .intro.merging #cats, .intro.merging #themes { animation: none; opacity: 0; transition: opacity .5s; }
 /* Step 3: the particles become "environment" */
-.intro .title { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; font: 700 clamp(1.8rem, min(8.4vw, 18vh), 7rem)/1.15 Georgia, serif; pointer-events: none; }
+.intro .title { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; font: italic 400 clamp(1.7rem, min(8.4vw, 19vh), 8rem)/1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .01em; color: #fff; -webkit-text-stroke: 12px var(--ink-dark); paint-order: stroke fill; text-shadow: 0 8px 0 var(--ink-dark); pointer-events: none; }
+.intro #environment { color: #ffe600; font-size: 1.15em; }
 .intro .line { display: block; }
-.intro .word { display: inline-block; overflow: hidden; padding: 0 .04em .12em; perspective: 600px; vertical-align: top; }
+/* Words roll up from below: hide only what is below each word, so outlines and slanted letters are never cut */
+.intro .word { display: inline-block; padding: 0 .04em .2em; clip-path: inset(-1em -.5em 0 -.5em); perspective: 600px; vertical-align: top; }
 .intro .title b { display: inline-block; opacity: 0; transform-origin: 50% 100%; }
 .intro.formed #environment { opacity: 1; transition: opacity .7s; }
 .intro.formed::after { animation: arrive 1.6s ease-out; }
@@ -132,7 +162,7 @@ button:hover { background: #1b231e; }
 /* On wide or short screens, put the three themes side by side */
 @media (min-width: 760px), (max-height: 520px) {
   #cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
-  #cats .name { font-size: clamp(1.6rem, 3.6vw, 3.2rem); }
+  #cats .name { font-size: clamp(1.8rem, 4.4vw, 4rem); }
 }
 @media (max-height: 520px) { #cats p { font-size: .95rem; } .lean { max-height: 44vh; } }
 @media (prefers-reduced-motion: reduce) {
